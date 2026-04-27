@@ -1,0 +1,19 @@
+/* body{
+    color: gold;
+    background-color: whitesmoke;
+}
+*{
+    background-color: chocolate;
+}
+h1,h2,p{
+    color: blue;
+}a
+h1[draggable="true"]{
+    color: aqua;
+} */
+/* section p{
+    color: aqua;
+} */
+ section >p{
+    background-color: greenyellow;
+ }

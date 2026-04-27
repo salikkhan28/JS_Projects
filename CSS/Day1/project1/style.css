@@ -1,0 +1,160 @@
+*{
+    margin: 0;
+}
+
+body{
+    background-color: rgb(236, 245, 236);
+}
+.card{
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 10px;
+    cursor: pointer;
+    border: 10px solid  rgb(236, 245, 236);
+    margin-right: 70px;
+}
+.card:hover{
+    background-color: rgb(236, 245, 236);
+    border-radius: 10 px;
+    border-color: white
+}
+.offer{
+    font-size: 20px;
+    color: white;
+    background-color: rgb(27, 7, 209,0.65);
+    position: absolute;
+    bottom: 50px;
+}
+.image{
+    position: relative;
+}
+.box{
+    display: inline-block;
+    font-family:'Times New Roman', Times, serif
+}
+.img{
+    height: 300px;
+    width: 400px;
+    border-radius: 15px;
+}
+.Restraunt{
+    position: relative;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.Res_name{
+    font-size: 18px;
+    font-weight: bold;
+}
+.rating{
+    background-color: green;
+    height: 25px;
+    border-radius: 5px;
+    color:whitesmoke;
+    position: absolute;
+    right: 5px;
+    font-weight: bold; 
+}
+.food, .location{
+    position: relative;
+    margin-bottom: 10px;
+}
+.food_name{
+    font-size: 20px;
+}
+.price{
+    position: absolute;
+    right: 5px;
+    font-size: 17px;
+}
+.place{
+    font-size: 16px;
+    
+}
+.distance{
+    position: absolute;
+    right: 5px;
+    font-size: 12px; 
+    font-weight: bold;
+    color: black;
+}
+.food{
+    font-size: 15px;
+    color: rgb(88, 88,88);
+}
+.location{
+    color: rgb(88, 88,88);
+}
+.first,.second{
+    margin-left: 200px;
+    background-color: rgb(236, 245, 236);
+}
+.brand{
+    font-family: 'Metropolis', sans-serif;
+  font-weight: 700; 
+  font-style: italic;
+  font-weight: bolder;
+  font-size: 25px;
+  color: rgb(75, 35, 35);
+
+}
+
+
+.login{
+    margin-left: 1000px;
+    position: relative;
+    bottom: 30px;   
+    
+}
+.signup{
+    position: relative;
+    bottom: 30px;
+}
+.search{
+    margin-left: 50px;
+    width: 600px;
+    height: 30px;
+    border-radius: 7px;
+    border-color: black;
+    position: relative;
+    bottom: 5px;
+    
+}
+button{
+    position: relative;
+    bottom: 5px;
+    size: 20px;
+    background-color:  rgb(236, 245, 236);;
+    border-style: none;
+    color:rgb(95, 94, 94);
+    font-size: 20px;
+    cursor: pointer;
+    
+}
+.image1,.image2,.image3{
+    height: 50px;
+    width: auto;
+}
+.dine,.delivery,.nightlife{
+    font-size: small;
+    position: relative;
+    bottom: 20px;
+    cursor: pointer;
+    color:rgb(95, 94, 94);
+}
+.Delivery{
+    margin-left: 50px;
+    margin-right: 50px;
+}
+.second{
+    margin-bottom: 10px;
+    margin-top:10px;
+    position: sticky;
+}
+.first{
+    margin-top: 10px;
+}
+.third{
+    height: 100px;
+    background-color:white;
+}

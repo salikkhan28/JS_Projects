@@ -1,0 +1,22 @@
+ṇṇh1{
+    color: burlywood;
+    background-color:aliceblue;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 200%;
+}
+h2{
+    color: rgba(228, 113, 11,0.8);
+}h3{
+    color: hsla(51, 100%, 50%, 0.993);
+}
+p{
+    color: hsl(40, 80%, 60%);
+}
+/* body{
+    /* background-color: bisque; */
+    /* background-image: url(./image.png); */
+    /* background-size: cover; */
+ 
+#first{
+    background-color: rgb(3, 0, 6);
+}

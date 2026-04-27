@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Astrology Insights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-deep: #0a0a1a;
+      --bg-card: rgba(15, 15, 40, 0.85);
+      --border: rgba(180, 140, 255, 0.2);
+      --border-glow: rgba(180, 140, 255, 0.6);
+      --accent: #c9a0ff;
+      --accent2: #7eb8ff;
+      --gold: #f0c060;
+      --text: #e8dff5;
+      --muted: #8a7aaa;
+      --input-bg: rgba(255, 255, 255, 0.04);
+      --input-border: rgba(180, 140, 255, 0.25);
+      --input-focus: rgba(180, 140, 255, 0.6);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-deep);
+      font-family: 'Raleway', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Starfield background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(100, 60, 180, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(30, 80, 180, 0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(60, 20, 100, 0.3) 0%, transparent 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animated stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: var(--max-op); transform: scale(1); }
+    }
+
+    /* Zodiac ring decoration */
+    .zodiac-ring {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      border: 1px solid rgba(180, 140, 255, 0.06);
+      border-radius: 50%;
+      animation: slowSpin 60s linear infinite;
+      z-index: 0;
+    }
+
+    .zodiac-ring::before {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px dashed rgba(180, 140, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    @keyframes slowSpin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Main container */
+    .wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 40px 40px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 0 60px rgba(140, 80, 255, 0.1),
+        0 0 120px rgba(100, 60, 200, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .symbol {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(180, 140, 255, 0.5));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .title {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #e8d5ff 0%, #c9a0ff 40%, #7eb8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(180,140,255,0.3), transparent);
+    }
+
+    .divider-icon {
+      font-size: 14px;
+      color: var(--accent);
+      opacity: 0.7;
+    }
+
+    /* Form layout */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      animation: fieldReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.15s; }
+    .form-group:nth-child(3) { animation-delay: 0.2s; }
+    .form-group:nth-child(4) { animation-delay: 0.25s; }
+    .form-group:nth-child(5) { animation-delay: 0.3s; }
+
+    @keyframes fieldReveal {
+      from { opacity: 0; transform: translateX(-10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder {
+      color: rgba(138, 122, 170, 0.4);
+      font-size: 13px;
+    }
+
+    input:focus {
+      border-color: var(--input-focus);
+      background: rgba(180, 140, 255, 0.05);
+      box-shadow: 0 0 0 3px rgba(180, 140, 255, 0.1), 0 0 20px rgba(180, 140, 255, 0.08);
+    }
+
+    input:focus::placeholder {
+      opacity: 0;
+    }
+
+    /* DOB section */
+    .dob-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .dob-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px;
+      margin-bottom: 18px;
+      animation: fieldReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .dob-grid .mini-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(138, 122, 170, 0.5);
+      margin-bottom: 6px;
+    }
+
+    /* Button */
+    .btn-wrapper {
+      margin-top: 8px;
+      animation: fieldReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0a0a1a;
+      background: linear-gradient(135deg, #d4b0ff 0%, #a370f7 45%, #7eb8ff 100%);
+      box-shadow:
+        0 4px 20px rgba(163, 112, 247, 0.4),
+        0 0 40px rgba(163, 112, 247, 0.15);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 30px rgba(163, 112, 247, 0.5),
+        0 0 60px rgba(163, 112, 247, 0.2);
+      filter: brightness(1.05);
+    }
+
+    .btn:hover::before { opacity: 1; }
+
+    .btn:active {
+      transform: translateY(0px);
+      box-shadow: 0 2px 10px rgba(163, 112, 247, 0.4);
+    }
+
+    /* Result box */
+    .result-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(180, 140, 255, 0.05);
+      border: 1px solid rgba(180, 140, 255, 0.15);
+      border-radius: 14px;
+      display: none;
+      animation: resultReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    @keyframes resultReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-box .result-sign {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-box .result-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Input number arrows hide */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 36px 24px 32px; }
+      .title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Zodiac decorative ring -->
+  <div class="zodiac-ring"></div>
+
+  <div class="wrapper">
+    <div class="card">
+
+      <div class="header">
+        <span class="symbol">✦</span>
+        <h1 class="title">Astrology Insights</h1>
+        <p class="subtitle">Reveal your cosmic blueprint</p>
+      </div>
+
+      <div class="divider"><span class="divider-icon">◈</span></div>
+
+      <!-- Name row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" placeholder="e.g. Salik" autocomplete="off"/>
+        </div>
+        <div class="form-group">
+          <label for="surname">Surname</label>
+          <input type="text" id="surname" placeholder="e.g. Khan" autocomplete="off"/>
+        </div>
+      </div>
+
+      <!-- DOB -->
+      <div>
+        <p class="dob-label">Date of Birth</p>
+        <div class="dob-grid">
+          <div>
+            <p class="mini-label">Day</p>
+            <input type="number" id="day" placeholder="DD" min="1" max="31"/>
+          </div>
+          <div>
+            <p class="mini-label">Month</p>
+            <input type="number" id="month" placeholder="MM" min="1" max="12"/>
+          </div>
+          <div>
+            <p class="mini-label">Year</p>
+            <input type="number" id="year" placeholder="YYYY" min="1900" max="2025"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Button -->
+      <div class="btn-wrapper">
+        <button class="btn" id="insightsBtn" onclick="getInsights()">
+          ✦ &nbsp; Reveal My Insights
+        </button>
+      </div>
+
+      <!-- Result -->
+      <div class="result-box" id="resultBox">
+        <div class="result-sign" id="resultSign"></div>
+        <p class="result-text" id="resultText"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Star generator
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.classList.add('star');
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        --dur: ${Math.random() * 4 + 2}s;
+        --max-op: ${Math.random() * 0.7 + 0.15};
+        animation-delay: ${Math.random() * 5}s;
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // 👇 Your JS goes here — hook into getInsights()
+    function getInsights() {
+      const firstName = document.getElementById('firstName').value;
+      const surname   = document.getElementById('surname').value;
+      const day       = document.getElementById('day').value;
+      const month     = document.getElementById('month').value;
+      const year      = document.getElementById('year').value;
+
+      // TODO: Add your logic here
+      // Use the result box like this:
+      // document.getElementById('resultBox').classList.add('visible');
+      // document.getElementById('resultSign').textContent = '♏ Scorpio';
+      // document.getElementById('resultText').textContent = 'Your reading goes here...';
+
+      console.log({ firstName, surname, day, month, year });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+*{
+    margin: 0px;
+}
+.first{
+    background-color: red;
+    display: inline-block;
+    width: 300px;
+    height: 300px;
+    
+}
+.second{
+    display: inline-block;
+    background-color: red;
+    width: 600px;
+    height: 300px;
+    margin-left:40px;
+}
+
+.third{
+    display: inline-block;
+    background-color: red;
+    width: 300px;
+    height: 300px;
+    margin-top: 40px;
+}
+.fourth{
+    display: inline-block;
+    background-color: red;
+    width: 600px;
+    height: 300px;
+    margin-left: 40px;
+}

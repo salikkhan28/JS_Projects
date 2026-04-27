@@ -1,0 +1,26 @@
+/* Display Property of CSS */
+ .first{
+    background-color: orange;
+    height: 50px;
+    width: 1000px;
+    display: inline;
+ }
+ .second{
+    background-color: forestgreen;
+    height: 50px;
+    width: 100px;
+    display: inline;
+    
+ }
+ span{
+    background-color: aqua;
+    display: block;
+ }
+ /* block(div) ke sath modifications ho skyi h but span (inline) me margin ke alava nhi de skte kuch*/
+ .third{
+    background-color: orange;
+    height: 50px;
+    width: 1000px;
+    display: inline-block;
+    
+ }

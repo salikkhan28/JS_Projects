@@ -1,0 +1,32 @@
+.container{
+    background-color: chartreuse;
+    margin-top: 150px;
+    margin-left: 150px;
+}
+.box{
+    display: inline-block;
+    height: 100px;
+    width: 100px;
+    
+}
+.box1{
+    background-color: red;
+    position: relative;
+    z-index: 2;
+    left: 20px;
+    top: 40px;
+}
+.box2{
+    background-color: green;
+    position: relative;
+    z-index: 1;
+}
+.box3{
+    background-color: yellow;
+    position: relative;
+    top: 40px;
+    z-index: 8;   
+}
+.box4{
+    background-color: blueviolet;
+}

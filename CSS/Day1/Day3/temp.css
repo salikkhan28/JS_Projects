@@ -1,0 +1,11 @@
+h1{
+    width:130px;
+    height: 200px;
+    padding: 10px;
+    border: 5px blue solid;
+    border-color: brown;
+    border-style: solid;
+    margin: 10px 10px;
+    box-sizing: border-box;
+    
+}

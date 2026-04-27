@@ -1,0 +1,10 @@
+.container{
+    width: 200px;
+    height: 200px;
+    background-color: blue;
+}
+@media(max-width:400px ){
+    .container{
+        background-color: black;
+    }
+}

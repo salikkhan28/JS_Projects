@@ -1,0 +1,50 @@
+/*
+Flexbox can be defined as a box model that is used to arrange data and make it more effective 
+ */
+ .container{
+    background-color: aqua;
+    height: 800px;
+    margin-top: 5px;
+    display: flex; 
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center ;
+    
+ }
+ /* align-items: baseline; */
+ /* flex direction will identify main axis
+ row- horizontal main axis
+ colvertical main axis */
+ /* justify-content will work around main axis */
+.box{
+    height: 150px; 
+    width: 150px;
+    border: 5px solid black;
+}
+.box1{
+    background-color: red;
+}
+.box2{
+    background-color: green;
+    /* flex-grow: 1; */
+    /* flex-shrink: 2; */
+    /* flex-basis: 300px;  */
+    /* Width ko overshadow kar deta hai  */
+    flex: 1 1 50px;
+}
+.box3{
+    display: flex;
+    background-color: orange;
+    order: 0;
+    /* flex-grow: 3; */
+    flex-shrink: 3;
+    /* align-self:flex-start; */
+    /* align self sirf ek akela item ko modify krne ke liye use kiya jata hai */
+}
+.box4{
+    background-color: blue;
+}
+/* desktop */
+/* Tablet */
+/* Mobile  */

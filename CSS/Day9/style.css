@@ -1,0 +1,61 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100vw;
+}.container{
+    border: black;
+    border-style: solid;
+    padding: 5rem;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(216, 210, 210);
+    display: grid;
+    /* grid-template-columns: 200px 200px 200px; 
+    grid-template-rows: 200px 200px; */
+    /* fraction */
+    grid-template-columns: 1fr 1fr 1fr; 
+    /* grid-template-rows: 1fr 1fr 1fr; */
+    gap: 1rem;
+}
+/* Grid and Flexbox both box model parent container pe use kia jata hai always rememeber */
+
+.box{
+ font-size: 3rem;
+ background-color: orange;
+ border: 0.5rem solid black ;   
+}
+.header,.footer{
+    grid-column-start: 1;
+    grid-column-end: 4;
+    font-size: 50px;
+    background-color: rgb(6, 239, 6);
+}
+.sidebar{
+    grid-row-start: 2;
+    grid-row-end: 4;
+    font-size: 50px;
+    background-color: rgb(6, 239, 6);
+    
+}
+.content1{
+    grid-column-start: 2;
+    grid-column-end: 4;
+    font-size: 50px;
+    background-color: rgb(6, 239, 6);
+}
+.content2{
+    grid-column-start: 2;
+    grid-column-end: 3;
+    font-size: 50px;
+    background-color: rgb(6, 239, 6);
+}
+.content3{
+    grid-column-start: 3;
+    grid-column-end: 4;
+    font-size: 50px;
+    background-color: rgb(6, 239, 6);
+}

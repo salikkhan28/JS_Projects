@@ -1,0 +1,25 @@
+h1{
+    color: blueviolet;
+    backdrop-filter: inherit;
+    background-color: tomato;
+    text-decoration: underline;
+    ruby-align: distribute-letter;
+}
+ul{
+    color: blueviolet;
+    backdrop-filter: inherit;
+    background-color: tomato;
+    text-decoration: underline;
+    ruby-align: distribute-letter;
+}
+.first{
+    color: chartreuse;
+    background-color: cadetblue;
+}
+.sec{
+    color: color-mix(in hsl shorter hue, color percentage, color percentage);
+}
+#third{
+    stop-color: tomato;
+    background-color: cadetblue;
+}
